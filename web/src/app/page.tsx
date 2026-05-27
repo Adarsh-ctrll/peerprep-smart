@@ -1,7 +1,7 @@
 'use client'
 import Navbar from '../components/Navbar'
 import {AnimatePresence, motion} from 'motion/react'
-import {Globe, Loader2, Shuffle, Sparkle, Video} from 'lucide-react'
+import {Compass, Globe, Loader2, MessageCircle, Shuffle, Sparkle, Video, Zap} from 'lucide-react'
 import Footer from '../components/Footer';
 import { io } from 'socket.io-client';
 import { useEffect, useState } from 'react';
