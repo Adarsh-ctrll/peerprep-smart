@@ -14,11 +14,25 @@ const socket=io(process.env.NEXT_PUBLIC_SOCKET_URL,{
 export default function Home() {
   const [status,setStatus]=useState("idle")
   const [roomId,setRoomId]=useState("")
+  const [selectedInterest, setSelectedInterest] = useState("")
+  const [interestError, setInterestError] = useState("")
+  const interests = [
+    "DSA",
+    "Frontend",
+    "ML",
+    "English Speaking",
+    "Interview Prep",
+  ]
 
 
 
   const startChat=()=>{
-    socket.emit("start")
+    if(!selectedInterest){
+      setInterestError("Please select one interest before starting.")
+      return
+    }
+    setInterestError("")
+    socket.emit("start",{interest:selectedInterest})
     setStatus("waiting")
   }
     const next=()=>{
@@ -49,6 +63,9 @@ export default function Home() {
   },[])
 
 
+  const waitingMessage = selectedInterest
+    ? `Matching you with a ${selectedInterest} peer...`
+    : "Finding the perfect peer for you..."
 
 
   return (
@@ -79,6 +96,26 @@ export default function Home() {
           <p className='text-zinc-400 max-w-md mb-8 text-sm sm:text-base'>Anonymous video chat for students worldwide.
 No signup. No identity. Just real connections.
           </p>
+          <div className="mb-6 flex flex-wrap justify-center gap-2 max-w-xl">
+            {interests.map((interest) => (
+              <motion.button
+                key={interest}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => {
+                  setSelectedInterest(interest)
+                  setInterestError("")
+                }}
+                className={`px-4 py-2 rounded-full border text-sm font-medium transition ${
+                  selectedInterest === interest
+                    ? "bg-white text-black border-white"
+                    : "bg-white/5 text-zinc-300 border-white/10"
+                }`}
+              >
+                {interest}
+              </motion.button>
+            ))}
+          </div>
           <motion.button
           whileHover={{scale:1.09}}
           whileTap={{scale:0.97}}
@@ -87,6 +124,9 @@ No signup. No identity. Just real connections.
           >
             <Video/> Start Anonymous Connection
           </motion.button>
+          {interestError && (
+            <p className="mt-3 text-sm text-red-400">{interestError}</p>
+          )}
 
          </motion.div> }
 
@@ -109,7 +149,7 @@ No signup. No identity. Just real connections.
           className="text-lg sm:text-xl text-zinc-400"
 
 
-          >Finding the perfect peer for you...</motion.p>
+          >{waitingMessage}</motion.p>
 
           </motion.div>}
 
@@ -130,7 +170,7 @@ No signup. No identity. Just real connections.
             <motion.button
             whileHover={{scale:1.05}}
             whileTap={{scale:0.95}}
-            className="flext items-center gap-2 px-4 py-2 rounded-full bg-red-500 text-white font-medium"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-red-500 text-white font-medium"
             onClick={next}
             >
               <Shuffle size={16}/>

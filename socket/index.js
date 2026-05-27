@@ -12,7 +12,8 @@ const port = process.env.PORT || 5000
 const io = new Server(server, {
   cors: { origin: "*" }
 })
-const waitingQueue=[]
+const waitingQueuesByInterest = new Map()
+const userInterestMap = new Map()
 
 const activePairs=new Map() //[user a,user b] [user b,user a]
 
@@ -20,10 +21,28 @@ const activePairs=new Map() //[user a,user b] [user b,user a]
 io.on("connection",(socket)=>{
     console.log(socket.id)
 
-    if(waitingQueue.includes(socket.id)) return
-    socket.on("start",()=>{
-        if(waitingQueue.length>0){
-            const partner=waitingQueue.shift()
+    socket.on("start",({ interest } = {})=>{
+        if(!interest){
+            socket.emit("waiting")
+            return
+        }
+
+        userInterestMap.set(socket.id, interest)
+        if(!waitingQueuesByInterest.has(interest)){
+            waitingQueuesByInterest.set(interest, [])
+        }
+
+        const interestQueue = waitingQueuesByInterest.get(interest)
+        let partner = null
+        while(interestQueue.length > 0){
+            const candidate = interestQueue.shift()
+            if(io.sockets.sockets.get(candidate)){
+                partner = candidate
+                break
+            }
+        }
+
+        if(partner){
             const roomId=uuid()
 
             activePairs.set(socket.id,partner)
@@ -34,7 +53,9 @@ io.on("connection",(socket)=>{
 
 
         }else{
-            waitingQueue.push(socket.id) 
+            if(!interestQueue.includes(socket.id)){
+                interestQueue.push(socket.id)
+            }
             socket.emit("waiting")
         }
 
@@ -48,13 +69,22 @@ io.on("connection",(socket)=>{
         handleLeave(socket.id)
     })
     function handleLeave(id){
-       const index= waitingQueue.indexOf(id)
-       if(index!==-1){
-        waitingQueue.splice(index,1)
+       const interest = userInterestMap.get(id)
+       if(interest && waitingQueuesByInterest.has(interest)){
+        const queue = waitingQueuesByInterest.get(interest)
+        const index= queue.indexOf(id)
+        if(index!==-1){
+          queue.splice(index,1)
+        }
+        if(queue.length===0){
+          waitingQueuesByInterest.delete(interest)
+        }
        }
+       userInterestMap.delete(id)
        const partner=activePairs.get(id)
        if(partner){
         io.to(partner).emit("partner_left")
+        userInterestMap.delete(partner)
         activePairs.delete(id)
         activePairs.delete(partner)
        }
