@@ -1,0 +1,13 @@
+'use client'
+import React from 'react'
+
+function Footer() {
+  return (
+    <div className='relative z-10 text-center py-6 text-xs text-zinc-500 bg-black border-b border-white/10' >
+       &copy; {new Date().getFullYear()} PeerPrep | Made with 💕 by Adarsh for Students
+      
+    </div>
+  )
+}
+
+export default Footer
