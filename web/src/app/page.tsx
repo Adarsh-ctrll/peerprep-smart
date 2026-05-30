@@ -93,8 +93,8 @@ export default function Home() {
           <div className="text-4xl sm:text-5xl font-bold tracking-tight mb-3">
             PeerPrep
           </div>
-          <p className='text-zinc-400 max-w-md mb-8 text-sm sm:text-base'>Anonymous video chat for students worldwide.
-No signup. No identity. Just real connections.
+          <p className='text-zinc-400 max-w-md mb-8 text-sm sm:text-base'>Interest-based video networking for students.
+Prepare for interviews, practice speaking, and connect with peers.
           </p>
           <div className="mb-6 flex flex-wrap justify-center gap-2 max-w-xl">
             {interests.map((interest) => (
@@ -122,7 +122,7 @@ No signup. No identity. Just real connections.
           className='flex items-center gap-3 px-8 py-9 rounded-2xl bg-gradient-to-r from-white to-zinc-200 text-black font-semibold text-lg shadow-xl'
           onClick={startChat}
           >
-            <Video/> Start Anonymous Connection
+            <Video/> Connect with a Peer
           </motion.button>
           {interestError && (
             <p className="mt-3 text-sm text-red-400">{interestError}</p>
@@ -180,6 +180,13 @@ No signup. No identity. Just real connections.
 
             </div>
 
+            <div className="flex items-center justify-center px-4 py-2 bg-black/40 backdrop-blur border-b border-white/10 text-sm">
+              {selectedInterest && (
+                <span className="px-3 py-1 rounded-full bg-white/10 border border-white/10 text-zinc-300">
+                  Matched for: {selectedInterest}
+                </span>
+              )}
+            </div>
 
             <div className='flex-1 relative'>
             <VideoRoom roomId={roomId}/>
