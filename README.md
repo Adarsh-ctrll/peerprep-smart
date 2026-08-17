@@ -4,6 +4,7 @@ PeerPrep is a real-time peer learning platform that connects students for collab
 
 Inspired by the concept of random video matching platforms, PeerPrep focuses on helping students discover peers with similar interests and learn together through real-time video communication.
 
+🔗 **Live Demo:** https://peerprep-smart.vercel.app/
 ## ✨ Features
 
 - 🎯 Interest-Based Matching
