@@ -2,20 +2,75 @@
 
 PeerPrep is a real-time peer learning platform that connects students for collaborative learning through random, interest-based video sessions.
 
-The project is inspired by the concept of random video matching platforms, but is designed around **peer-to-peer learning and collaboration**.
-
----
+Inspired by the concept of random video matching platforms, PeerPrep focuses on helping students discover peers with similar interests and learn together through real-time video communication.
 
 ## ✨ Features
 
-- 🎯 **Interest-Based Matching** — Connect with peers based on shared interests.
-- 🎥 **Video Calling** — Real-time video communication using ZEGOCLOUD.
-- 💬 **In-Call Chat** — Communicate with your matched peer during a session.
-- 🔄 **Random Peer Matching** — Get matched with another available learner.
-- ⚡ **Real-Time Communication** — Socket.IO-based real-time events and matching.
-- 📱 **Responsive Interface** — Designed to work across different screen sizes.
+- 🎯 Interest-Based Matching
+- 🔄 Random Peer Matching
+- 🎥 Real-Time Video Calling
+- 💬 In-Call Chat
+- ⚡ Real-Time Communication
+- 📱 Responsive Design
 
----
+## 🛠️ Tech Stack
+
+**Frontend**
+- Next.js
+- React.js
+- Tailwind CSS
+
+**Backend**
+- Node.js
+- Express.js
+- Socket.IO
+
+**Video Communication**
+- ZEGOCLOUD
+
+**Database**
+- MongoDB
+
+**Deployment**
+- Vercel
+- Render
+
+## ⚡ Real-Time Communication
+
+PeerPrep uses Socket.IO to handle real-time communication and peer matching.
+
+The basic flow is:
+
+User A → Socket.IO Server → Matching → User B
+
+Once two users are matched:
+
+User A ↔ Video Session ↔ User B
+
+User A ↔ Chat ↔ User B
+
+Socket.IO handles real-time events such as user connections, matchmaking, and communication between connected users.
+
+## 🎥 Video Communication
+
+ZEGOCLOUD is integrated into PeerPrep to provide real-time video communication.
+
+After two users are matched, they can join a shared video session and communicate with each other.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Adarsh-ctrll/PeerPrep.git
+cd PeerPrep
 
 ## 🏗️ How It Works
 
