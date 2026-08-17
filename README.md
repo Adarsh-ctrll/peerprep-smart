@@ -1,59 +1,47 @@
+# 🎥 PeerPrep
+
+PeerPrep is a real-time peer learning platform that connects students for collaborative learning through random, interest-based video sessions.
+
+The project is inspired by the concept of random video matching platforms, but is designed around **peer-to-peer learning and collaboration**.
 
 ---
 
-# PeerPrep
-
-```md
-# 🎥 PeerPrep
-
-PeerPrep connects students instantly for collaborative learning through random interest-based video sessions.
-
-Inspired by Omegle but built specifically for learning.
-
 ## ✨ Features
 
-- 🎯 Interest-based Matching
-- 🎥 HD Video Calling
-- 💬 In-call Chat
-- 🔄 Random Peer Matching
-- ⚡ Real-time Communication
-- 📱 Responsive Design
+- 🎯 **Interest-Based Matching** — Connect with peers based on shared interests.
+- 🎥 **Video Calling** — Real-time video communication using ZEGOCLOUD.
+- 💬 **In-Call Chat** — Communicate with your matched peer during a session.
+- 🔄 **Random Peer Matching** — Get matched with another available learner.
+- ⚡ **Real-Time Communication** — Socket.IO-based real-time events and matching.
+- 📱 **Responsive Interface** — Designed to work across different screen sizes.
 
-## 🛠 Tech Stack
+---
 
-Frontend
-- Next.js
-- React.js
-- Tailwind CSS
+## 🏗️ How It Works
 
-Backend
-- Node.js
-- Express.js
-- Socket.IO
-
-Video SDK
-- ZEGOCLOUD
-
-Database
-- MongoDB
-
-Deployment
-- Render
-- Vercel
-
-## 📷 Screenshots
-
-(Add screenshots)
-
-## 🚀 Live Demo
-
-https://your-peerprep.vercel.app
-
-## Installation
-
-```bash
-git clone https://github.com/Adarsh-ctrll/PeerPrep.git
-
-npm install
-
-npm run dev
+```text
+        Student
+           │
+           ▼
+     Select Interests
+           │
+           ▼
+    Matching System
+           │
+           ▼
+   Socket.IO Server
+           │
+           ▼
+    Matched with Peer
+           │
+           ▼
+     Video Session
+           │
+       ┌───┴───┐
+       ▼       ▼
+     Video    Chat
+       │       │
+       └───┬───┘
+           ▼
+    Collaborative
+       Learning
